@@ -1,0 +1,38 @@
+Ahmed Bollinger Futures LIVE v2.0 - Test Report
+
+Python: 3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]
+py_compile: PASS
+unit tests return code: 0
+
+STDOUT:
+
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 720, in _warm_feature_flows
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/spreadsheet_warmup.py", line 704, in _warm_collaboration_flows
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/generated/interface/models.py", line 30820, in hydrate_crdt_from_proto
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/remote.py", line 749, in __call__
+  File "/tmp/tmp.yTcnQsZYiA/artifact_tool_v2-2.8.4/artifact_tool/rpc/client.py", line 150, in call
+artifact_tool.rpc.client.RemoteError: hydrateCrdtFromProto requires an empty collaborative document.
+test_bands (test_live.TestBollingerLive.test_bands) ... ok
+test_one_alert_per_candle_and_reset_next_candle (test_live.TestBollingerLive.test_one_alert_per_candle_and_reset_next_candle) ... ok
+test_seed_suppresses_old_touch (test_live.TestBollingerLive.test_seed_suppresses_old_touch) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+
+اختبارات مغطاة:
+- حساب Bollinger.
+- تنبيه واحد فقط لكل جهة داخل الشمعة.
+- إعادة السماح عند بداية شمعة جديدة.
+- منع إرسال لمس قديم عند تشغيل البوت.
+
+تنبيه:
+لم يتم الاتصال الحي بحساب Railway أو Telegram في الاختبارات المحلية؛ بيانات الدخول غير مضمنة.
